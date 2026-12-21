@@ -48,7 +48,7 @@ class JobDesc(BaseModel):
     education_requirements: list[str]
     responsibilities: list[str]
 
-jobDSchema=JobDesc.model_json_schema
+jobDSchema=JobDesc.model_json_schema()
 
 response_format={
     "type": "json_object"
@@ -62,7 +62,7 @@ Return only valid JSON matching this schema:
 
 IMPORTANT:
 Do NOT return the schema itself.
-Do NOT return fields like "properties", "title" or "type".
+Do NOT create new fields.
 Fill the schema with actual information extracted from the job description.
 
 If minimum experience is not mentioned, return null.
@@ -93,6 +93,10 @@ answer=response.choices[0].message.content
 
 raw_json=answer
 
-print(raw_json)
+# print(raw_json)
 
+job_data=json.loads(raw_json)
 
+job=JobDesc(**job_data)
+
+print(job)
